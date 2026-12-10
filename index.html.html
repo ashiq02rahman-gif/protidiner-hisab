@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="pageTitle">Daily Hisab - Professional Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-bg" class="animated-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- LOGIN SECTION -->
+    <div id="login-container" class="login-wrapper">
+        <div class="login-card animate-login">
+            <div class="login-top-lang">
+                <button type="button" class="lang-switch-btn" data-lang-toggle>
+                    <i class="fas fa-globe"></i>
+                    <span class="lang-label">বাংলা</span>
+                </button>
+            </div>
+
+            <div class="login-header">
+                <div class="brand-badge"><i class="fas fa-wallet"></i></div>
+                <h1 class="gradient-title" data-i18n="brandName">Daily Hisab</h1>
+                <p data-i18n="loginSubtitle">Sign in to access your accounting dashboard</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-field">
+                    <label for="username" data-i18n="usernameLabel">Username</label>
+                    <div class="input-box">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Enter username" data-i18n-placeholder="usernamePlaceholder" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="password" data-i18n="passwordLabel">Password</label>
+                    <div class="input-box">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter password" data-i18n-placeholder="passwordPlaceholder" required autocomplete="current-password">
+                        <i class="fas fa-eye toggle-pass" id="togglePass" title="Show/Hide password" data-i18n-title="togglePassTitle"></i>
+                    </div>
+                </div>
+
+                <div id="login-error" class="error-text"></div>
+
+                <button type="submit" class="btn-login" id="login-submit-btn">
+                    <span data-i18n="loginBtn">Sign In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p data-i18n="footerCredit">Developed by Sohel Digital Agency</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP SHELL -->
+    <div id="app-container" class="dashboard-layout hidden">
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+        <aside id="sidebar" class="sidebar no-print">
+            <div class="sidebar-brand">
+                <div class="mini-logo"><i class="fas fa-coins"></i></div>
+                <div>
+                    <h2 class="brand-name" data-i18n="brandName">Daily Hisab</h2>
+                    <span class="brand-sub" data-i18n="brandSub">Account Panel</span>
+                </div>
+                <button type="button" id="close-sidebar-btn" class="mobile-close-btn"><i class="fas fa-xmark"></i></button>
+            </div>
+
+            <div class="sidebar-menu-label" data-i18n="menuLabel">Menu Options</div>
+            <nav class="sidebar-nav">
+                <button type="button" class="nav-item active" data-tab="overview">
+                    <i class="fas fa-chart-pie"></i>
+                    <span data-i18n="navOverview">Dashboard Overview</span>
+                </button>
+                <button type="button" class="nav-item" data-tab="new-entry">
+                    <i class="fas fa-plus-circle"></i>
+                    <span data-i18n="navNewEntry">Add New Entry</span>
+                </button>
+                <button type="button" class="nav-item" data-tab="all-sheet">
+                    <i class="fas fa-table-list"></i>
+                    <span data-i18n="navSheet">Detailed Hisab Sheet</span>
+                </button>
+                <button type="button" class="nav-item" data-tab="calendar-view">
+                    <i class="fas fa-calendar-days"></i>
+                    <span data-i18n="navCalendar">Previous Records (Calendar)</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="live-indicator" id="net-status-pill">
+                    <span class="pulse-dot"></span>
+                    <span data-i18n="cloudSyncActive">Cloud Sync Active</span>
+                </div>
+                <button type="button" id="logout-btn" class="btn-logout-side">
+                    <i class="fas fa-right-from-bracket"></i>
+                    <span data-i18n="logoutBtn">Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar no-print">
+                <div class="topbar-left">
+                    <button type="button" id="open-sidebar-btn" class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                    <div>
+                        <h1 id="page-heading" class="page-heading">Dashboard Overview</h1>
+                        <span id="running-date" class="date-badge">Loading date...</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" class="lang-switch-btn" data-lang-toggle>
+                        <i class="fas fa-globe"></i>
+                        <span class="lang-label">বাংলা</span>
+                    </button>
+                    <button type="button" class="btn-quick-add" onclick="switchTab('new-entry')">
+                        <i class="fas fa-plus"></i>
+                        <span data-i18n="quickAdd">Add Entry</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="content-area">
+                <!-- VIEW 1: OVERVIEW -->
+                <section id="tab-overview" class="tab-view active-view">
+                    <div class="stats-grid">
+                        <div class="stat-card income-card">
+                            <div class="stat-icon"><i class="fas fa-arrow-down"></i></div>
+                            <div class="stat-info"><span data-i18n="todayIncome">Today's Income</span><h3 id="today-income">৳ 0</h3></div>
+                        </div>
+                        <div class="stat-card expense-card">
+                            <div class="stat-icon"><i class="fas fa-arrow-up"></i></div>
+                            <div class="stat-info"><span data-i18n="todayExpense">Today's Expense</span><h3 id="today-expense">৳ 0</h3></div>
+                        </div>
+                        <div class="stat-card month-in-card">
+                            <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                            <div class="stat-info"><span data-i18n="monthIncome">Monthly Income</span><h3 id="month-income">৳ 0</h3></div>
+                        </div>
+                        <div class="stat-card month-ex-card">
+                            <div class="stat-icon"><i class="fas fa-receipt"></i></div>
+                            <div class="stat-info"><span data-i18n="monthExpense">Monthly Expense</span><h3 id="month-expense">৳ 0</h3></div>
+                        </div>
+                        <div class="stat-card balance-card">
+                            <div class="stat-icon"><i class="fas fa-scale-balanced"></i></div>
+                            <div class="stat-info"><span data-i18n="monthBalance">Monthly Balance</span><h3 id="month-balance">৳ 0</h3></div>
+                        </div>
+                    </div>
+
+                    <div class="quick-cards-row">
+                        <div class="action-tile" onclick="switchTab('new-entry')">
+                            <div class="tile-icon blue"><i class="fas fa-pen-to-square"></i></div>
+                            <div><h4 data-i18n="tileAddTitle">Record Income or Expense</h4><p data-i18n="tileAddDesc">Save daily transactions directly to cloud</p></div>
+                            <i class="fas fa-chevron-right arrow-end"></i>
+                        </div>
+                        <div class="action-tile" onclick="switchTab('all-sheet')">
+                            <div class="tile-icon green"><i class="fas fa-file-invoice-dollar"></i></div>
+                            <div><h4 data-i18n="tileSheetTitle">View Full Hisab Sheet</h4><p data-i18n="tileSheetDesc">Filter by month, search, and print</p></div>
+                            <i class="fas fa-chevron-right arrow-end"></i>
+                        </div>
+                        <div class="action-tile" onclick="switchTab('calendar-view')">
+                            <div class="tile-icon purple"><i class="fas fa-calendar-alt"></i></div>
+                            <div><h4 data-i18n="tileCalTitle">Date-wise Previous Records</h4><p data-i18n="tileCalDesc">Inspect any day's entries from calendar</p></div>
+                            <i class="fas fa-chevron-right arrow-end"></i>
+                        </div>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="panel-head">
+                            <div>
+                                <h3><i class="fas fa-clock-rotate-left"></i> <span data-i18n="recentTitle">Recent Transactions</span></h3>
+                                <p class="sub-note" data-i18n="recentSubtitle">Quick summary of the latest 5 entries</p>
+                            </div>
+                            <button type="button" class="btn-outline" onclick="switchTab('all-sheet')">
+                                <span data-i18n="viewAll">View All</span> <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="sheet-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="thId">ID</th>
+                                        <th data-i18n="thDate">Date</th>
+                                        <th data-i18n="thName">Name</th>
+                                        <th data-i18n="thType">Type</th>
+                                        <th data-i18n="thAmount">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-tbody"></tbody>
+                            </table>
+                            <div id="recent-empty" class="empty-box hidden"><p data-i18n="noRecentData">No transactions recorded yet.</p></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: NEW ENTRY & ADJUSTMENT -->
+                <section id="tab-new-entry" class="tab-view hidden">
+                    <div class="centered-panel">
+                        <div class="panel-card">
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-pen-to-square"></i> <span data-i18n="formTitle">New Hisab Entry Form</span></h3>
+                                    <p class="sub-note" data-i18n="formSubtitle">Submit normal entries or adjust an existing ID</p>
+                                </div>
+                                <span class="sync-badge"><i class="fas fa-circle-dot"></i> <span data-i18n="liveConnected">Live Connected</span></span>
+                            </div>
+
+                            <form id="hisab-form">
+                                <input type="hidden" id="editing-doc-id">
+                                <div class="field-row">
+                                    <div class="field-group">
+                                        <label for="hisab-date" data-i18n="labelDate">Date</label>
+                                        <input type="date" id="hisab-date" required>
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="hisab-type" data-i18n="labelType">Entry Type</label>
+                                        <select id="hisab-type" required>
+                                            <option value="expense" data-i18n="typeExpenseOpt">Expense</option>
+                                            <option value="income" data-i18n="typeIncomeOpt">Income</option>
+                                            <option value="adjustment" data-i18n="typeAdjustOpt">Adjustment (By ID)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="field-row" id="adjust-id-row">
+                                    <div class="field-group">
+                                        <label for="ref-entry-id" data-i18n="labelRefId">Reference Entry ID (For Adjustment)</label>
+                                        <input type="text" id="ref-entry-id" placeholder="e.g. TX-482910" data-i18n-placeholder="refIdPlaceholder">
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="person-name" data-i18n="labelName">Person or Organization Name</label>
+                                        <input type="text" id="person-name" placeholder="e.g. Sohel / Narayan" data-i18n-placeholder="namePlaceholder" required>
+                                    </div>
+                                </div>
+
+                                <div class="field-row">
+                                    <div class="field-group">
+                                        <label for="amount" data-i18n="labelAmount">Amount (৳)</label>
+                                        <input type="number" id="amount" placeholder="0.00" min="0.01" step="any" required>
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="purpose" data-i18n="labelPurpose">Purpose / Category</label>
+                                        <input type="text" id="purpose" placeholder="e.g. Patient Fee / Groceries" data-i18n-placeholder="purposePlaceholder" required>
+                                    </div>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="note" data-i18n="labelNote">Detailed Note (Optional)</label>
+                                    <textarea id="note" rows="3" placeholder="Correction details or notes..." data-i18n-placeholder="notePlaceholder"></textarea>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-submit">
+                                        <i class="fas fa-check-circle"></i> <span id="submit-btn-label" data-i18n="saveEntryBtn">Save Entry</span>
+                                    </button>
+                                    <button type="button" class="btn-outline hidden" id="cancel-edit-btn" onclick="cancelEditMode()" data-i18n="cancelEdit">Cancel Edit</button>
+                                    <button type="button" class="btn-outline" onclick="switchTab('all-sheet')" data-i18n="viewSheetBtn">View Hisab Sheet</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: FULL SHEET -->
+                <section id="tab-all-sheet" class="tab-view hidden">
+                    <div class="panel-card" id="printable-sheet-area">
+                        <div class="sheet-top-banner print-only-header">
+                            <h2 data-i18n="printHeader">Daily Hisab — Detailed Statement</h2>
+                            <p id="print-meta-info"></p>
+                        </div>
+
+                        <div class="panel-head sheet-head">
+                            <div>
+                                <h3><i class="fas fa-table-list"></i> <span data-i18n="sheetTitle">Detailed Hisab Sheet</span></h3>
+                                <p class="sub-note no-print" data-i18n="sheetSubtitle">Edit within 10 minutes or adjust via Entry ID</p>
+                            </div>
+                            <div class="search-filters no-print">
+                                <input type="month" id="sheet-month">
+                                <input type="text" id="sheet-search" placeholder="Search ID, name, purpose..." data-i18n-placeholder="searchPlaceholder">
+                                <select id="sheet-type">
+                                    <option value="all" data-i18n="filterAll">All Types</option>
+                                    <option value="income" data-i18n="filterIncome">Income Only</option>
+                                    <option value="expense" data-i18n="filterExpense">Expense Only</option>
+                                    <option value="adjustment" data-i18n="filterAdjust">Adjustments</option>
+                                </select>
+                                <button type="button" onclick="printCurrentSheet()" class="btn-print-sm">
+                                    <i class="fas fa-print"></i> <span data-i18n="printBtn">Print</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="sheet-totals">
+                            <div class="total-pill in"><span data-i18n="totalIncome">Total Income</span>: <strong id="sheet-total-income">৳ 0</strong></div>
+                            <div class="total-pill ex"><span data-i18n="totalExpense">Total Expense</span>: <strong id="sheet-total-expense">৳ 0</strong></div>
+                            <div class="total-pill bal"><span data-i18n="remainingBalance">Balance</span>: <strong id="sheet-total-balance">৳ 0</strong></div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="sheet-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="thId">ID</th>
+                                        <th data-i18n="thDate">Date</th>
+                                        <th data-i18n="thName">Name</th>
+                                        <th data-i18n="thType">Type</th>
+                                        <th data-i18n="thPurposeNote">Purpose & Audit Trail</th>
+                                        <th data-i18n="thAmount">Amount</th>
+                                        <th class="no-print" data-i18n="thAction">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sheet-tbody"></tbody>
+                            </table>
+                            <div id="no-data-msg" class="empty-box hidden"><i class="fas fa-folder-open"></i><p data-i18n="noFilteredData">No records found.</p></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 4: CALENDAR -->
+                <section id="tab-calendar-view" class="tab-view hidden">
+                    <div class="panel-card">
+                        <div class="panel-head no-print">
+                            <div>
+                                <h3><i class="fas fa-calendar-alt"></i> <span data-i18n="calTitle">Date-wise Previous Records</span></h3>
+                                <p class="sub-note" data-i18n="calSubtitle">Select a month and click any date</p>
+                            </div>
+                            <div class="calendar-controls"><input type="month" id="cal-month-picker"></div>
+                        </div>
+                        <div id="calendar-days-grid" class="calendar-grid no-print"></div>
+                        <div id="selected-date-sheet" class="selected-date-box hidden">
+                            <div class="selected-date-header">
+                                <h4 id="selected-date-title">Selected Date Records</h4>
+                                <button type="button" onclick="printCurrentSheet()" class="btn-print-sm no-print">
+                                    <i class="fas fa-print"></i> <span data-i18n="printDayBtn">Print This Day</span>
+                                </button>
+                            </div>
+                            <div id="selected-date-summary" class="mini-summary-bar"></div>
+                            <div class="table-wrap">
+                                <table class="sheet-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="thId">ID</th>
+                                            <th data-i18n="thName">Name</th>
+                                            <th data-i18n="thType">Type</th>
+                                            <th data-i18n="thPurposeNoteShort">Purpose / Note</th>
+                                            <th data-i18n="thAmount">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="selected-date-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="site-footer no-print">
+                <p data-i18n="footerCopy">Developed by Sohel Digital Agency • All rights reserved</p>
+            </footer>
+        </div>
+    </div>
+
+    <div id="toast-msg" class="toast-box">Saved</div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
