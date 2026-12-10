@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রতিদিনের হিসাব - দৈনিক আয় ও ব্যয় ব্যবস্থাপনা</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Gradient & Floating Orbs -->
+    <div class="animated-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- LOGIN SECTION -->
+    <div id="login-container" class="login-wrapper">
+        <div class="login-card animate-login">
+            <div class="login-header">
+                <div class="brand-badge">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <h1 class="gradient-title">প্রতিদিনের হিসাব</h1>
+                <p>লাইভ হিসাব প্যানেলে প্রবেশ করতে লগইন করুন</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-field">
+                    <label for="username">ইউজারনেম</label>
+                    <div class="input-box">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="ইউজারনেম লিখুন" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="password">পাসওয়ার্ড</label>
+                    <div class="input-box">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="পাসওয়ার্ড লিখুন" required autocomplete="current-password">
+                        <i class="fas fa-eye toggle-pass" id="togglePass" title="পাসওয়ার্ড দেখুন/লুকান"></i>
+                    </div>
+                </div>
+
+                <div id="login-error" class="error-text"></div>
+
+                <button type="submit" class="btn-login">
+                    <span>লগইন করুন</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>ডেভেলপ বাই সোহেল ডিজিটাল এজেন্সি</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP SECTION -->
+    <div id="app-container" class="app-shell hidden">
+        <!-- Top Navigation -->
+        <header class="top-bar no-print">
+            <div class="brand-group">
+                <div class="mini-logo"><i class="fas fa-wallet"></i></div>
+                <div>
+                    <h2 class="app-title">প্রতিদিনের হিসাব</h2>
+                    <span id="running-date" class="date-pill">তারিখ লোড হচ্ছে...</span>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button type="button" id="btn-prev-expenses" class="btn-nav btn-accent">
+                    <i class="fas fa-calendar-days"></i>
+                    <span>পূর্ববর্তী খরচ</span>
+                </button>
+                <button type="button" onclick="printCurrentSheet()" class="btn-nav btn-light">
+                    <i class="fas fa-print"></i>
+                    <span>প্রিন্ট</span>
+                </button>
+                <button type="button" id="logout-btn" class="btn-nav btn-exit">
+                    <i class="fas fa-right-from-bracket"></i>
+                    <span>লগআউট</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- Top Summary Cards -->
+            <section class="stats-row no-print">
+                <div class="stat-box income-box">
+                    <div class="stat-icon"><i class="fas fa-arrow-down"></i></div>
+                    <div>
+                        <span>আজকের আয়</span>
+                        <h3 id="today-income">৳ ০</h3>
+                    </div>
+                </div>
+                <div class="stat-box expense-box">
+                    <div class="stat-icon"><i class="fas fa-arrow-up"></i></div>
+                    <div>
+                        <span>আজকের খরচ</span>
+                        <h3 id="today-expense">৳ ০</h3>
+                    </div>
+                </div>
+                <div class="stat-box month-in-box">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div>
+                        <span>চলতি মাসের আয়</span>
+                        <h3 id="month-income">৳ ০</h3>
+                    </div>
+                </div>
+                <div class="stat-box month-ex-box">
+                    <div class="stat-icon"><i class="fas fa-receipt"></i></div>
+                    <div>
+                        <span>চলতি মাসের খরচ</span>
+                        <h3 id="month-expense">৳ ০</h3>
+                    </div>
+                </div>
+                <div class="stat-box balance-box">
+                    <div class="stat-icon"><i class="fas fa-scale-balanced"></i></div>
+                    <div>
+                        <span>চলতি মাসের ব্যালেন্স</span>
+                        <h3 id="month-balance">৳ ০</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PREVIOUS EXPENSES CALENDAR PANEL (Hidden by default) -->
+            <section id="previous-panel" class="panel-card calendar-panel hidden no-print">
+                <div class="panel-head">
+                    <div>
+                        <h3><i class="fas fa-calendar-alt"></i> পূর্ববর্তী খরচ ও হিসাব (ক্যালেন্ডার)</h3>
+                        <p class="sub-note">মাস নির্বাচন করুন এবং যেকোনো তারিখে ক্লিক করে ওই দিনের বিস্তারিত হিসাব দেখুন</p>
+                    </div>
+                    <div class="calendar-controls">
+                        <input type="month" id="cal-month-picker">
+                        <button type="button" id="close-prev-panel" class="btn-close-panel">
+                            <i class="fas fa-xmark"></i> বন্ধ করুন
+                        </button>
+                    </div>
+                </div>
+
+                <div id="calendar-days-grid" class="calendar-grid"></div>
+
+                <div id="selected-date-sheet" class="selected-date-box hidden">
+                    <div class="selected-date-header">
+                        <h4 id="selected-date-title">নির্বাচিত তারিখের হিসাব</h4>
+                        <button type="button" onclick="printCurrentSheet()" class="btn-print-sm">
+                            <i class="fas fa-print"></i> এই শিট প্রিন্ট করুন
+                        </button>
+                    </div>
+                    <div id="selected-date-summary" class="mini-summary-bar"></div>
+                    <div class="table-wrap">
+                        <table class="sheet-table">
+                            <thead>
+                                <tr>
+                                    <th>তারিখ</th>
+                                    <th>নাম</th>
+                                    <th>ধরন</th>
+                                    <th>পারপাস / নোট</th>
+                                    <th>টাকা</th>
+                                </tr>
+                            </thead>
+                            <tbody id="selected-date-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MAIN WORKSPACE: ENTRY FORM + LIVE SHEET -->
+            <div class="main-grid">
+                <!-- Entry Form -->
+                <section class="panel-card form-panel no-print">
+                    <div class="panel-head">
+                        <h3><i class="fas fa-pen-to-square"></i> নতুন হিসাব লিখুন</h3>
+                        <span id="sync-status" class="sync-badge"><i class="fas fa-circle-dot"></i> লাইভ যুক্ত</span>
+                    </div>
+
+                    <form id="hisab-form">
+                        <div class="field-group">
+                            <label for="hisab-date">তারিখ (স্বয়ংক্রিয় রানিং তারিখ)</label>
+                            <input type="date" id="hisab-date" required>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label for="person-name">নাম</label>
+                                <input type="text" id="person-name" placeholder="যেমন: সোহেল / নারায়ণ" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="hisab-type">হিসাবের ধরন</label>
+                                <select id="hisab-type" required>
+                                    <option value="expense">খরচ</option>
+                                    <option value="income">আয়</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label for="purpose">পারপাস / খাত</label>
+                                <input type="text" id="purpose" placeholder="যেমন: পেশেন্ট ফি / বাজার / ভাড়া" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="amount">টাকার পরিমাণ</label>
+                                <input type="number" id="amount" placeholder="0" min="0.01" step="any" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="note">বিস্তারিত নোট (কোথায়, কীভাবে, কী বাবদ)</label>
+                            <textarea id="note" rows="3" placeholder="বিস্তারিত তথ্য লিখুন..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-check-circle"></i> হিসাব সংরক্ষণ করুন
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Searchable & Printable Sheet -->
+                <section class="panel-card sheet-panel" id="printable-sheet-area">
+                    <div class="sheet-top-banner print-only-header">
+                        <h2>প্রতিদিনের হিসাব — বিস্তারিত বিবরণী</h2>
+                        <p id="print-meta-info"></p>
+                    </div>
+
+                    <div class="panel-head sheet-head">
+                        <h3><i class="fas fa-table-list"></i> হিসাবের শিট</h3>
+                        <div class="search-filters no-print">
+                            <input type="month" id="sheet-month" title="মাস অনুযায়ী দেখুন">
+                            <input type="text" id="sheet-search" placeholder="নাম, পারপাস বা নোট সার্চ করুন...">
+                            <select id="sheet-type">
+                                <option value="all">সব</option>
+                                <option value="income">শুধু আয়</option>
+                                <option value="expense">শুধু খরচ</option>
+                            </select>
+                            <button type="button" onclick="printCurrentSheet()" class="btn-print-sm">
+                                <i class="fas fa-print"></i> প্রিন্ট করুন
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sheet-totals">
+                        <div>মোট আয়: <strong id="sheet-total-income" class="amt-income">৳ ০</strong></div>
+                        <div>মোট খরচ: <strong id="sheet-total-expense" class="amt-expense">৳ ০</strong></div>
+                        <div>অবশিষ্ট: <strong id="sheet-total-balance">৳ ০</strong></div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="sheet-table">
+                            <thead>
+                                <tr>
+                                    <th>তারিখ</th>
+                                    <th>নাম</th>
+                                    <th>ধরন</th>
+                                    <th>পারপাস ও বিস্তারিত নোট</th>
+                                    <th>টাকা</th>
+                                    <th class="no-print">মুছুন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sheet-tbody"></tbody>
+                        </table>
+                        <div id="no-data-msg" class="empty-box hidden">
+                            <i class="fas fa-file-circle-xmark"></i>
+                            <p>কোনো হিসাব পাওয়া যায়নি।</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>ডেভেলপ বাই সোহেল ডিজিটাল এজেন্সি</p>
+        </footer>
+    </div>
+
+    <div id="toast-msg" class="toast-box">সফলভাবে সংরক্ষিত হয়েছে</div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
