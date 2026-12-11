@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="pageTitle">Daily Hisab — Ledger OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-view" class="login-shell">
+        <div class="login-panel">
+            <div class="login-top">
+                <div class="brand-mark"><i class="fa-solid fa-wallet"></i> <span data-i18n="brandName">Daily Hisab</span></div>
+                <button type="button" class="lang-btn" data-lang-toggle><i class="fa-solid fa-globe"></i> <span class="lang-label">বাংলা</span></button>
+            </div>
+            <h1 data-i18n="loginTitle">Sign in to Ledger</h1>
+            <p class="subtitle" data-i18n="loginSubtitle">Live daily accounting & audit console</p>
+
+            <form id="login-form" autocomplete="off">
+                <div class="field">
+                    <label for="username" data-i18n="usernameLabel">Username</label>
+                    <div class="input-wrap">
+                        <i class="fa-regular fa-user lead"></i>
+                        <input id="username" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="password" data-i18n="passwordLabel">Password</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-lock lead"></i>
+                        <input id="password" type="password" required autocomplete="new-password" placeholder="">
+                        <i id="togglePass" class="fa-regular fa-eye eye"></i>
+                    </div>
+                </div>
+                <div id="login-error" class="login-err"></div>
+                <button type="submit" class="btn-primary"><span data-i18n="loginBtn">Continue</span> <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+            <div class="login-foot" data-i18n="footerCredit">Developed by Sohel Digital Agency</div>
+        </div>
+    </div>
+
+    <div id="app-view" class="app-shell hidden">
+        <div id="overlay" class="overlay"></div>
+
+        <aside id="rail" class="rail no-print">
+            <div class="rail-head">
+                <div class="rail-brand">
+                    <div class="rail-badge"><i class="fa-solid fa-coins"></i></div>
+                    <div>
+                        <div class="rail-title" data-i18n="brandName">Daily Hisab</div>
+                        <div class="rail-sub" id="role-badge-text">Account</div>
+                    </div>
+                </div>
+                <button id="rail-close" class="rail-close" type="button"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <nav class="rail-nav">
+                <button type="button" class="rail-item active" data-tab="overview"><i class="fa-solid fa-chart-line"></i> <span data-i18n="navOverview">Overview</span></button>
+                <button type="button" class="rail-item" data-tab="new-entry"><i class="fa-solid fa-plus"></i> <span data-i18n="navNewEntry">New Entry & Adjust</span></button>
+                <button type="button" class="rail-item" data-tab="all-sheet"><i class="fa-solid fa-table-list"></i> <span data-i18n="navSheet">Ledger Sheet</span></button>
+                <button type="button" class="rail-item" data-tab="calendar-view"><i class="fa-regular fa-calendar"></i> <span data-i18n="navCalendar">Calendar</span></button>
+            </nav>
+
+            <div class="rail-foot">
+                <div id="net-pill" class="status-pill"><span class="dot"></span> <span data-i18n="cloudSyncActive">Cloud Sync Active</span></div>
+                <button id="logout-btn" type="button" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="logoutBtn">Log Out</span></button>
+            </div>
+        </aside>
+
+        <div class="stage">
+            <header class="topbar no-print">
+                <div class="topbar-l">
+                    <button id="menu-btn" class="menu-btn" type="button"><i class="fa-solid fa-bars"></i></button>
+                    <div>
+                        <div id="page-title" class="page-title">Overview</div>
+                        <span id="running-date" class="date-chip">Today</span>
+                    </div>
+                </div>
+                <div class="topbar-r">
+                    <span id="active-user-chip" class="role-chip"></span>
+                    <button type="button" class="lang-btn" data-lang-toggle><i class="fa-solid fa-globe"></i> <span class="lang-label">বাংলা</span></button>
+                    <button type="button" class="btn-cta" onclick="switchTab('new-entry')"><i class="fa-solid fa-plus"></i> <span data-i18n="quickAdd">Add Entry</span></button>
+                </div>
+            </header>
+
+            <main class="content">
+                <!-- OVERVIEW -->
+                <section id="tab-overview" class="tab-panel">
+                    <div class="kpi-grid">
+                        <div class="kpi inc"><div class="kpi-top"><span data-i18n="todayIncome">Today's Income</span><div class="kpi-icon"><i class="fa-solid fa-arrow-down"></i></div></div><div id="today-income" class="kpi-val">৳ 0</div></div>
+                        <div class="kpi exp"><div class="kpi-top"><span data-i18n="todayExpense">Today's Expense</span><div class="kpi-icon"><i class="fa-solid fa-arrow-up"></i></div></div><div id="today-expense" class="kpi-val">৳ 0</div></div>
+                        <div class="kpi inc"><div class="kpi-top"><span data-i18n="monthIncome">Month Income</span><div class="kpi-icon"><i class="fa-regular fa-calendar-check"></i></div></div><div id="month-income" class="kpi-val">৳ 0</div></div>
+                        <div class="kpi exp"><div class="kpi-top"><span data-i18n="monthExpense">Month Expense</span><div class="kpi-icon"><i class="fa-solid fa-receipt"></i></div></div><div id="month-expense" class="kpi-val">৳ 0</div></div>
+                        <div class="kpi bal">
+                            <div class="kpi-top"><span data-i18n="monthBalance">Net Balance</span><div class="kpi-icon"><i class="fa-solid fa-scale-balanced"></i></div></div>
+                            <div id="month-balance" class="kpi-val">৳ 0</div>
+                            <div id="month-balance-note" class="kpi-note"></div>
+                        </div>
+                    </div>
+
+                    <div class="quick-grid">
+                        <div class="quick-card" onclick="switchTab('new-entry')">
+                            <div class="kpi-icon quick-icon-blue"><i class="fa-solid fa-pen"></i></div>
+                            <div><h4 data-i18n="tileAddTitle">Record or Adjust</h4><p data-i18n="tileAddDesc">Entry or date-wise adjustment</p></div>
+                            <i class="fa-solid fa-chevron-right chev"></i>
+                        </div>
+                        <div class="quick-card" onclick="switchTab('all-sheet')">
+                            <div class="kpi-icon quick-icon-green"><i class="fa-solid fa-file-invoice"></i></div>
+                            <div><h4 data-i18n="tileSheetTitle">Ledger Sheet</h4><p data-i18n="tileSheetDesc">Audit log, search & print</p></div>
+                            <i class="fa-solid fa-chevron-right chev"></i>
+                        </div>
+                        <div class="quick-card" onclick="switchTab('calendar-view')">
+                            <div class="kpi-icon quick-icon-amber"><i class="fa-regular fa-calendar-days"></i></div>
+                            <div><h4 data-i18n="tileCalTitle">Calendar Archive</h4><p data-i18n="tileCalDesc">Inspect past days</p></div>
+                            <i class="fa-solid fa-chevron-right chev"></i>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div><h3 data-i18n="recentTitle">Recent Transactions</h3><p data-i18n="recentSubtitle">Latest 5 entries with audit IDs</p></div>
+                            <button type="button" class="btn-ghost" onclick="switchTab('all-sheet')"><span data-i18n="viewAll">View All</span></button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th data-i18n="thId">ID</th><th data-i18n="thDate">Date</th><th data-i18n="thName">Name</th><th data-i18n="thType">Type</th><th data-i18n="thAmount">Amount</th></tr></thead>
+                                <tbody id="recent-tbody"></tbody>
+                            </table>
+                            <div id="recent-empty" class="empty hidden" data-i18n="noRecentData">No transactions recorded yet.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- NEW ENTRY & DATE ADJUSTMENT -->
+                <section id="tab-new-entry" class="tab-panel hidden">
+                    <div class="entry-layout">
+                        <div class="card">
+                            <div class="card-head">
+                                <div><h3 data-i18n="formTitle">Record New Entry</h3><p data-i18n="formSubtitle">Submit income or expense to ledger</p></div>
+                            </div>
+                            <form id="hisab-form" autocomplete="off">
+                                <input type="hidden" id="editing-doc-id">
+                                <div class="row-2">
+                                    <div class="field"><label for="hisab-date" data-i18n="labelDate">Date</label><input id="hisab-date" type="date" required></div>
+                                    <div class="field">
+                                        <label for="hisab-type" data-i18n="labelType">Type</label>
+                                        <select id="hisab-type" required>
+                                            <option value="expense" data-i18n="typeExpenseOpt">Expense</option>
+                                            <option value="income" data-i18n="typeIncomeOpt">Income</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row-2">
+                                    <div class="field"><label for="person-name" data-i18n="labelName">Name</label><input id="person-name" type="text" autocomplete="off" required placeholder=""></div>
+                                    <div class="field"><label for="amount" data-i18n="labelAmount">Amount (৳)</label><input id="amount" type="number" min="0.01" step="any" required placeholder=""></div>
+                                </div>
+                                <div class="field"><label for="purpose" data-i18n="labelPurpose">Purpose</label><input id="purpose" type="text" autocomplete="off" required placeholder=""></div>
+                                <div class="field"><label for="note" data-i18n="labelNote">Note</label><textarea id="note" rows="2" placeholder=""></textarea></div>
+                                <div class="actions">
+                                    <button type="submit" class="btn-primary flex-1"><i class="fa-solid fa-check"></i> <span id="submit-label" data-i18n="saveEntryBtn">Save Entry</span></button>
+                                    <button type="button" id="cancel-edit" class="btn-ghost hidden" onclick="cancelEditMode()" data-i18n="cancelEdit">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head">
+                                <div><h3 data-i18n="adjustPanelTitle">Adjustment (By Date)</h3><p data-i18n="adjustPanelSub">Pick a date, click a transaction, and correct its amount</p></div>
+                                <input id="adjust-date" type="date" class="month-picker">
+                            </div>
+
+                            <div id="adjust-tx-list" class="adjust-list"></div>
+
+                            <form id="adjust-form" class="adjust-box hidden" autocomplete="off">
+                                <input type="hidden" id="adjust-target-id">
+                                <div class="adjust-target-banner" id="adjust-target-banner"></div>
+                                <div class="row-2">
+                                    <div class="field">
+                                        <label for="adjust-new-amount" data-i18n="adjustNewAmtLabel">Corrected Amount (৳)</label>
+                                        <input id="adjust-new-amount" type="number" min="0.01" step="any" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="adjust-reason" data-i18n="adjustReasonLabel">Adjustment Reason / Note</label>
+                                        <input id="adjust-reason" type="text" required placeholder="">
+                                    </div>
+                                </div>
+                                <div class="actions">
+                                    <button type="submit" class="btn-primary flex-1"><i class="fa-solid fa-sliders"></i> <span data-i18n="applyAdjustBtn">Apply Balance Adjustment</span></button>
+                                    <button type="button" class="btn-ghost" onclick="closeAdjustForm()" data-i18n="cancelEdit">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SHEET -->
+                <section id="tab-all-sheet" class="tab-panel hidden">
+                    <div class="card">
+                        <div class="card-head">
+                            <div><h3 data-i18n="sheetTitle">Detailed Ledger Sheet</h3><p class="no-print" data-i18n="sheetSubtitle">Admin: full edit & delete • Sub-account: edit only (no delete)</p></div>
+                            <div class="filters no-print">
+                                <input id="sheet-month" type="month">
+                                <input id="sheet-search" type="text" autocomplete="off" placeholder="">
+                                <select id="sheet-type">
+                                    <option value="all" data-i18n="filterAll">All</option>
+                                    <option value="income" data-i18n="filterIncome">Income</option>
+                                    <option value="expense" data-i18n="filterExpense">Expense</option>
+                                    <option value="adjustment" data-i18n="filterAdjust">Adjustment</option>
+                                </select>
+                                <button type="button" class="btn-ghost" onclick="window.print()"><i class="fa-solid fa-print"></i> <span data-i18n="printBtn">Print</span></button>
+                            </div>
+                        </div>
+
+                        <div class="totals-bar">
+                            <div class="tot in"><span data-i18n="totalIncome">Total Income</span><strong id="sheet-in">৳ 0</strong></div>
+                            <div class="tot ex"><span data-i18n="totalExpense">Total Expense</span><strong id="sheet-ex">৳ 0</strong></div>
+                            <div class="tot bal">
+                                <div><span data-i18n="remainingBalance">Balance</span><small id="sheet-bal-note" class="sub-note-inline"></small></div>
+                                <strong id="sheet-bal">৳ 0</strong>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th data-i18n="thId">ID</th><th data-i18n="thDate">Date</th><th data-i18n="thName">Name</th><th data-i18n="thType">Type</th><th data-i18n="thPurposeNote">Purpose & Audit</th><th data-i18n="thAmount">Amount</th><th class="no-print" data-i18n="thAction">Action</th></tr></thead>
+                                <tbody id="sheet-tbody"></tbody>
+                            </table>
+                            <div id="sheet-empty" class="empty hidden" data-i18n="noFilteredData">No records found.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CALENDAR -->
+                <section id="tab-calendar-view" class="tab-panel hidden">
+                    <div class="card">
+                        <div class="card-head no-print">
+                            <div><h3 data-i18n="calTitle">Calendar Archive</h3><p data-i18n="calSubtitle">Pick a day to inspect records</p></div>
+                            <input id="cal-month" type="month" class="month-picker">
+                        </div>
+                        <div id="cal-grid" class="cal-grid no-print"></div>
+                        <div id="day-detail" class="day-detail hidden">
+                            <div class="card-head day-head">
+                                <h4 id="day-title">Date</h4>
+                                <button type="button" class="btn-ghost no-print" onclick="window.print()"><i class="fa-solid fa-print"></i> <span data-i18n="printBtn">Print</span></button>
+                            </div>
+                            <div id="day-summary" class="day-summary"></div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead><tr><th data-i18n="thId">ID</th><th data-i18n="thName">Name</th><th data-i18n="thType">Type</th><th data-i18n="thPurposeNote">Purpose</th><th data-i18n="thAmount">Amount</th></tr></thead>
+                                    <tbody id="day-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="foot no-print" data-i18n="footerCredit">Developed by Sohel Digital Agency</footer>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Saved</div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
