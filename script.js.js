@@ -7,8 +7,8 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
  * - role: "sub"   -> Sub-account: NO delete button, edit within 10 minutes only, adjustments allowed.
  */
 const AUTH_ACCOUNTS = [
-    { username: "admin", password: "12345", role: "admin", label: "Main Admin" },
-    { username: "staff1", password: "12345", role: "sub", label: "Sub Account 1" }
+    { username: "admin", password: "happy@2026", role: "admin", label: "Main Admin" },
+    { username: "sohel", password: "sohel99", role: "sub", label: "Sub Account 1" }
 ];
 
 const firebaseConfig = {
